@@ -1,0 +1,86 @@
+CREATE DATABASE IF NOT EXISTS govt_school;
+USE govt_school;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100) UNIQUE,
+    password VARCHAR(255),
+    photo VARCHAR(255) DEFAULT 'default.png',
+    role ENUM('Admin','Teacher') DEFAULT 'Teacher'
+);
+
+CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    admission_no VARCHAR(20) UNIQUE,
+    emis_no VARCHAR(30),
+    student_name VARCHAR(100) NOT NULL,
+    father_name VARCHAR(100),
+    mother_name VARCHAR(100),
+    dob DATE,
+    gender ENUM('Male','Female','Other') DEFAULT 'Male',
+    community VARCHAR(50),
+    blood_group VARCHAR(10),
+    phone VARCHAR(15),
+    address TEXT,
+    class_name VARCHAR(20),
+    section VARCHAR(5) DEFAULT 'A',
+    medium ENUM('Tamil','English') DEFAULT 'Tamil',
+    group_name ENUM('','Bio-Maths','Computer-Maths','Commerce','Arts') DEFAULT '',
+    photo VARCHAR(255) DEFAULT 'default.png',
+    status ENUM('Active','TC Issued','Left') DEFAULT 'Active',
+    admission_date DATE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE subjects (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    class_name VARCHAR(20),
+    group_name VARCHAR(50),
+    subject_name VARCHAR(100)
+);
+
+CREATE TABLE marks (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT,
+    subject_name VARCHAR(100),
+    exam_type VARCHAR(50) DEFAULT 'Quarterly',
+    marks_obtained INT,
+    max_marks INT DEFAULT 100,
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+);
+
+CREATE TABLE student_attendance (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT,
+    date DATE,
+    status ENUM('Present','Absent','Half Day','Leave') DEFAULT 'Present',
+    UNIQUE KEY uniq_att (student_id, date)
+);
+
+-- Admin Login - Create via register.php, not hash copy
+INSERT INTO subjects (class_name, group_name, subject_name) VALUES
+('1st','','Tamil'),('1st','','English'),('1st','','Maths'),('1st','','EVS'),
+('5th','','Tamil'),('5th','','English'),('5th','','Maths'),('5th','','EVS'),
+('6th','','Tamil'),('6th','','English'),('6th','','Maths'),('6th','','Science'),('6th','','Social Science'),
+('10th','','Tamil'),('10th','','English'),('10th','','Maths'),('10th','','Science'),('10th','','Social Science'),
+('11th','Bio-Maths','Tamil'),('11th','Bio-Maths','English'),('11th','Bio-Maths','Maths'),('11th','Bio-Maths','Physics'),('11th','Bio-Maths','Chemistry'),('11th','Bio-Maths','Biology'),
+('12th','Bio-Maths','Tamil'),('12th','Bio-Maths','English'),('12th','Bio-Maths','Maths'),('12th','Bio-Maths','Physics'),('12th','Bio-Maths','Chemistry'),('12th','Bio-Maths','Biology'),
+('11th','Computer-Maths','Tamil'),('11th','Computer-Maths','English'),('11th','Computer-Maths','Maths'),('11th','Computer-Maths','Physics'),('11th','Computer-Maths','Chemistry'),('11th','Computer-Maths','Computer Science'),
+('12th','Computer-Maths','Tamil'),('12th','Computer-Maths','English'),('12th','Computer-Maths','Maths'),('12th','Computer-Maths','Physics'),('12th','Computer-Maths','Chemistry'),('12th','Computer-Maths','Computer Science'),
+('11th','Commerce','Tamil'),('11th','Commerce','English'),('11th','Commerce','Commerce'),('11th','Commerce','Accountancy'),('11th','Commerce','Economics'),('11th','Commerce','Business Maths'),
+('12th','Commerce','Tamil'),('12th','Commerce','English'),('12th','Commerce','Commerce'),('12th','Commerce','Accountancy'),('12th','Commerce','Economics'),('12th','Commerce','Business Maths');
+
+INSERT INTO students (admission_no, emis_no, student_name, father_name, mother_name, dob, gender, community, phone, class_name, section, medium, group_name, admission_date) VALUES
+('ADM001','1001','Arun K','Murugan','Lakshmi','2019-05-10','Male','BC','9876543210','1st','A','Tamil','','2024-06-01'),
+('ADM002','1002','Meena S','Suresh','Priya','2018-03-12','Female','MBC','9876543211','3rd','A','Tamil','','2024-06-01'),
+('ADM003','1003','Vikram R','Ramesh','Geetha','2015-08-20','Male','SC','9876543212','6th','B','English','','2024-06-01'),
+('ADM004','1004','Divya P','Prakash','Anitha','2013-11-05','Female','BC','9876543213','8th','A','Tamil','','2024-06-01'),
+('ADM005','1005','Karthik M','Mohan','Revathi','2011-01-15','Male','MBC','9876543214','10th','A','Tamil','','2024-06-01'),
+('ADM006','1006','Aravind S','Senthil','Kavitha','2009-04-10','Male','OC','9876543216','11th','A','English','Bio-Maths','2024-06-01'),
+('ADM007','1007','Nithya R','Rajesh','Sumathi','2009-07-18','Female','BC','9876543217','11th','B','Tamil','Bio-Maths','2024-06-01'),
+('ADM008','1008','Gokul T','Thangavel','Meena','2009-02-28','Male','MBC','9876543218','11th','A','English','Computer-Maths','2024-06-01'),
+('ADM009','1009','Harini D','Dinesh','Janani','2009-09-12','Female','SC','9876543219','11th','A','Tamil','Commerce','2024-06-01'),
+('ADM010','1010','Vignesh L','Lakshman','Poornima','2008-05-30','Male','BC','9876543220','12th','A','English','Bio-Maths','2023-06-01'),
+('ADM011','1011','Swathi K','Kumar','Anitha','2008-12-08','Female','MBC','9876543221','12th','B','Tamil','Commerce','2023-06-01'),
+('ADM012','1012','Sneha V','Velu','Selvi','2010-06-22','Female','BC','9876543215','10th','B','English','','2024-06-01');
